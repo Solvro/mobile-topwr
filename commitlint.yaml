@@ -44,4 +44,5 @@ rules:
       - activity-days
       - widgetbook
       - feature-codes
+      - solvro-board-term
     # YES, you can add new ones if you have a new feature

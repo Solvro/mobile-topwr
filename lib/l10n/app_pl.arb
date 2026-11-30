@@ -3975,5 +3975,45 @@
   "rate_store_dialog_message": "Wybierz swoją platformę, aby ocenić aplikację:",
   "@rate_store_dialog_message": {
     "description": "Message shown in the rate store dialog"
+  },
+  "solvro_board_term_countdown_title": "Do końca kadencji zarządu Solvro",
+  "@solvro_board_term_countdown_title": {
+    "description": "Title of the countdown to the end of the Solvro board term on the home screen"
+  },
+  "solvro_board_term_countdown_days": "{count, plural, =1{dzień} other{dni}}",
+  "@solvro_board_term_countdown_days": {
+    "description": "Days unit label in the Solvro board term countdown",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "solvro_board_term_countdown_hours": "godz.",
+  "@solvro_board_term_countdown_hours": {
+    "description": "Hours unit label in the Solvro board term countdown"
+  },
+  "solvro_board_term_countdown_minutes": "min",
+  "@solvro_board_term_countdown_minutes": {
+    "description": "Minutes unit label in the Solvro board term countdown"
+  },
+  "solvro_board_term_countdown_seconds": "sek.",
+  "@solvro_board_term_countdown_seconds": {
+    "description": "Seconds unit label in the Solvro board term countdown"
+  },
+  "solvro_board_term_countdown_semantics": "Do końca kadencji zarządu Solvro: {days, plural, =1{1 dzień} other{{days} dni}}, {hours, plural, =1{1 godzina} few{{hours} godziny} other{{hours} godzin}} i {minutes, plural, =1{1 minuta} few{{minutes} minuty} other{{minutes} minut}}",
+  "@solvro_board_term_countdown_semantics": {
+    "description": "Screen reader label for the Solvro board term countdown",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }
