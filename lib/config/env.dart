@@ -43,5 +43,7 @@ abstract class Env {
   @EnviedField()
   static final String activityDaysFeatureCode = _Env.activityDaysFeatureCode;
   @EnviedField()
+  static final String solvroBoardTermFeatureCode = _Env.solvroBoardTermFeatureCode;
+  @EnviedField()
   static final String defaultFeatureCodes = _Env.defaultFeatureCodes;
 }

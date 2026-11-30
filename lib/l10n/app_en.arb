@@ -718,6 +718,12 @@
   "rate_store_dialog_message": "Please select your platform to rate the app:",
   "@rate_store_dialog_message": {
     "description": "Message shown in the rate store dialog"
-  }
+  },
+  "solvro_board_term_countdown_title": "Until the end of the Solvro board's term",
+  "solvro_board_term_countdown_days": "{count, plural, =1{day} other{days}}",
+  "solvro_board_term_countdown_hours": "hrs",
+  "solvro_board_term_countdown_minutes": "min",
+  "solvro_board_term_countdown_seconds": "sec",
+  "solvro_board_term_countdown_semantics": "Until the end of the Solvro board's term: {days, plural, =1{1 day} other{{days} days}}, {hours, plural, =1{1 hour} other{{hours} hours}} and {minutes, plural, =1{1 minute} other{{minutes} minutes}}"
 }
   

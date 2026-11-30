@@ -14,6 +14,7 @@ abstract class RemoteConfig with _$RemoteConfig {
     String? boothsApiBaseUrl,
     @Default(false) bool boothsEnabled,
     @Default(false) bool killswitchOfDoomAndDespair,
+    DateTime? solvroBoardTermEndsAt,
   }) = _RemoteConfig;
 
   factory RemoteConfig.fromJson(Map<String, dynamic> json) => _$RemoteConfigFromJson(json);
