@@ -5,9 +5,9 @@ import "package:flutter/foundation.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 
-import "../../../features/notifications/data/repository/notifications_repository.dart";
-import "../../../features/sks/sks_menu/data/repository/sks_menu_repository.dart";
 import "../../../utils/launch_url_util.dart";
+import "../../notifications/data/repository/notifications_repository.dart";
+import "../../sks/sks_menu/data/repository/sks_menu_repository.dart";
 
 Future<void> _handleNotificationRoute(WidgetRef ref, RemoteMessage message, ObjectRef<bool> disposedRef) async {
   if (disposedRef.value) return;

@@ -1,7 +1,5 @@
-import "dart:async";
-
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../hooks/use_effect_on_init.dart";
 
@@ -26,7 +24,7 @@ class FadeInGradientAnimation extends HookWidget {
     );
 
     useEffectOnInit(() {
-      unawaited(controller.forward());
+      controller.forward();
       return null;
     });
 

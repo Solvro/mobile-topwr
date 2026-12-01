@@ -1,7 +1,7 @@
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:flutter_map_location_marker/flutter_map_location_marker.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../map_view/utils/lat_lng_validity.dart";
 import "../data/location_permission_status_provider.dart";

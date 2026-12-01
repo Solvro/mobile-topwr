@@ -1,8 +1,8 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
-import "../../../../../../theme/app_theme.dart";
 import "../../../../config/ui_config.dart";
+import "../../../../theme/app_theme.dart";
 
 class BulletList extends StatelessWidget {
   final IList<String> items;

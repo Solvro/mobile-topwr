@@ -1,5 +1,5 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:topwr/features/departments/department_detail_view/presentation/widgets/icon_legend_dialog.dart";
 import "package:topwr/features/departments/department_detail_view/presentation/widgets/icon_view_name.dart";
 import "package:widgetbook/widgetbook.dart";

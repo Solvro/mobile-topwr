@@ -2,11 +2,12 @@
 library;
 
 import "dart:math";
+
 import "package:drift/drift.dart";
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:integration_test/integration_test.dart";
+import "package:material_ui/material_ui.dart";
 import "package:package_info_plus/package_info_plus.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 import "package:solvro_translator_core/solvro_translator_core.dart";
@@ -27,7 +28,7 @@ import "package:topwr/widgets/my_error_widget.dart";
 class MockPreferredLanguageRepository extends PreferredLanguageRepository {
   @override
   Future<SolvroLocale?> build() {
-    return Future.value(SolvroLocale.pl);
+    return Future.syncValue(SolvroLocale.pl);
   }
 }
 
@@ -41,7 +42,7 @@ class MockFirstTimePreferredLanguageRepository extends PreferredLanguageReposito
 class MockBranchRepository extends BranchRepository {
   @override
   Future<Branch?> build() {
-    return Future.value(Branch.main);
+    return Future.syncValue(Branch.main);
   }
 }
 
@@ -55,14 +56,14 @@ class MockFirstTimeBranchRepository extends BranchRepository {
 class MockLocalChangelogRepository extends LocalChangelogRepository {
   @override
   Future<bool?> build(String appVersion) {
-    return Future.value(true);
+    return Future.syncValue(true);
   }
 }
 
 class MockUnseenChangelogRepository extends LocalChangelogRepository {
   @override
   Future<bool?> build(String appVersion) {
-    return Future.value(false);
+    return Future.syncValue(false);
   }
 }
 

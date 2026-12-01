@@ -108,7 +108,7 @@ final $default = DigitalGuideLiftExpansionTileContentStory(
     key: const ValueKey("digital-guide-lift-expansion-tile-content"),
     overrides: [
       getLevelWithLiftsUseCaseProvider.overrideWith(
-        (ref, digitalGuideData) => Future.value(
+        (ref, digitalGuideData) => Future.syncValue(
           const IListConst([
             (level: _mockLevel, lifts: IListConst([_mockLift, _mockLift])),
           ]),

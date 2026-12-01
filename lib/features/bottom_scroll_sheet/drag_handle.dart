@@ -1,6 +1,6 @@
-import "package:flutter/material.dart";
 import "package:flutter/semantics.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../config/map_view_config.dart";
 import "../../theme/app_theme.dart";

@@ -1,6 +1,6 @@
 import "package:collection/collection.dart";
+import "package:cupertino_ui/cupertino_ui.dart";
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/cupertino.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 
 import "../../../sks_favourite_dishes/presentation/sks_favourite_dishes_controller.dart";

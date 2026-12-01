@@ -1,9 +1,9 @@
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
-import "../../../../../config/ui_config.dart";
-import "../../../../../utils/context_extensions.dart";
+import "../../../../config/ui_config.dart";
 import "../../../../gen/assets.gen.dart";
+import "../../../../utils/context_extensions.dart";
 import "../../tabs/accessibility_dialog/data/active_accessibility_modes_repository.dart";
 import "../../tabs/accessibility_dialog/data/modes.dart";
 import "accessibility_information_card.dart";

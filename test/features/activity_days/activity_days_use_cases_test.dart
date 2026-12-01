@@ -1,8 +1,7 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:flutter_test/flutter_test.dart";
-
+import "package:material_ui/material_ui.dart";
 import "package:topwr/api_base_rest/shared_models/image_data.dart";
 import "package:topwr/config/env.dart";
 import "package:topwr/features/activity_days/business/activity_days_stands_use_case.dart";
@@ -18,6 +17,7 @@ import "package:topwr/features/activity_days/presentation/activity_days_stand_de
 import "package:topwr/features/activity_days/presentation/widgets/map_tile.dart";
 import "package:topwr/features/feature_codes/data/feature_codes_repository.dart";
 import "package:topwr/l10n/app_localizations.dart";
+import "package:topwr/l10n/localizations_delegates.dart";
 import "package:topwr/widgets/my_html_widget.dart";
 import "package:topwr/widgets/wide_tile_card.dart";
 
@@ -103,7 +103,7 @@ void main() {
       return ProviderContainer(
         overrides: [
           featureCodesRepositoryProvider.overrideWithValue(featureCodes),
-          activityDaysRepositoryProvider.overrideWith((ref) => Future.value(selectedEvent)),
+          activityDaysRepositoryProvider.overrideWith((ref) => Future.syncValue(selectedEvent)),
         ],
       );
     }
@@ -290,7 +290,7 @@ void main() {
       ProviderScope(
         overrides: [dasStandRepositoryProvider(1).overrideWith((ref) => stand)],
         child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: ActivityDaysStandDetailView(id: 1),
         ),
@@ -336,7 +336,7 @@ void main() {
           }),
         ],
         child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Center(

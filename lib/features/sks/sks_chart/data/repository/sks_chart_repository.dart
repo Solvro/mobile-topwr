@@ -3,7 +3,7 @@ import "package:riverpod_annotation/riverpod_annotation.dart";
 
 import "../../../../../api_base_rest/client/dio_client.dart";
 import "../../../../../config/env.dart";
-import "../../../../../features/remote_config/data/repository/remote_config_repository.dart";
+import "../../../../remote_config/data/repository/remote_config_repository.dart";
 import "../models/sks_chart_data.dart";
 
 part "sks_chart_repository.g.dart";

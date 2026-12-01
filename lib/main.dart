@@ -3,9 +3,9 @@ import "dart:io";
 
 import "package:audio_service/audio_service.dart";
 import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 import "package:package_info_plus/package_info_plus.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 import "package:sentry_flutter/sentry_flutter.dart";
@@ -31,6 +31,7 @@ import "features/splash_screen/splash_screen_controller.dart";
 import "features/update_dialog/presentation/update_dialog_wrapper.dart";
 import "gen/assets.gen.dart";
 import "l10n/app_localizations.dart";
+import "l10n/localizations_delegates.dart";
 import "services/cache_reference_number/cms/presentation/flush_cache_remotely_widget.dart";
 import "services/cache_reference_number/translations/presentation/flush_translations_cache_remotely_widget.dart";
 import "services/translations_service/data/preferred_lang_repository.dart";
@@ -123,11 +124,17 @@ class MyApp extends HookConsumerWidget {
             theme: context.wiredashTheme,
             child: MaterialApp.router(
               locale: Locale(currentLocale.value?.name ?? SolvroLocale.pl.name),
-              builder: (context, child) => KillSwitchOverlay(
-                child: InAppReviewWidget(child: UpdateDialogWrapper(child: child!)),
-              ),
+              builder: (context, child) =>
+                  // Third-party packages still built on the legacy `package:flutter/material.dart`
+                  // need its Theme and MaterialLocalizations; remove once they migrate to material_ui.
+                  // ignore: deprecated_member_use
+                  MaterialUiCompatibilityBridge(
+                    child: KillSwitchOverlay(
+                      child: InAppReviewWidget(child: UpdateDialogWrapper(child: child!)),
+                    ),
+                  ),
               title: MyAppConfig.title,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              localizationsDelegates: appLocalizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: const AppTheme().light,
               debugShowCheckedModeBanner: false,

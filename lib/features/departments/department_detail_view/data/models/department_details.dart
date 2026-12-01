@@ -5,7 +5,7 @@ import "package:solvro_translator_core/solvro_translator_core.dart";
 import "../../../../../api_base_rest/shared_models/image_data.dart";
 import "../../../../../api_base_rest/shared_models/social_links_data.dart";
 import "../../../../branches/data/model/branch.dart";
-import "./studies_type.dart";
+import "studies_type.dart";
 
 part "department_details.freezed.dart";
 part "department_details.g.dart";

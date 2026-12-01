@@ -20,7 +20,7 @@ version: 2.1.0+156
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
-  flutter: 3.44.6
+  flutter: 3.50.1
 
 workspace:
   - packages/widgetbook
@@ -36,31 +36,33 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
 
   #State managements
-  flutter_riverpod: ^3.3.2
-  riverpod: ^3.3.2
-  riverpod_annotation: ^4.0.3
-  hooks_riverpod: ^3.3.2
+  flutter_riverpod: ^3.5.0
+  riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  hooks_riverpod: ^3.5.0
 
   #Storage
-  shared_preferences: ^2.5.5
-  cached_network_image: ^3.4.1
-  flutter_cache_manager: ^3.4.1
-  drift: ^2.33.0
-  drift_flutter: ^0.3.0
-  http_cache_drift_store: ^7.0.0
+  shared_preferences: ^2.5.6
+  cached_network_image: ^4.0.7
+  flutter_cache_manager: ^3.5.0
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  http_cache_drift_store: ^7.0.2
 
   #Network
-  url_launcher: ^6.3.2
-  html: ^0.15.6
+  url_launcher: ^6.3.3
+  html: ^0.15.7
   dio: ^5.11.1
-  connectivity_plus: ^7.3.1
+  connectivity_plus: ^7.3.2
 
   #Widgets
-  cupertino_icons: ^1.0.9
+  cupertino_icons: ^2.0.0
   flutter_native_splash: ^2.4.8
-  flutter_svg: ^2.3.0
+  flutter_svg: ^2.5.1
   flutter_widget_from_html_core:
     git:
       url: https://github.com/simplyNoOne/flutter_widget_from_html.git
@@ -74,10 +76,10 @@ dependencies:
     git:
       url: https://github.com/ChrisElliotUK/auto_size_text.git
       ref: patch-1
-  lottie: ^3.5.1
-  fl_chart: 1.2.0
+  lottie: ^3.8.2
+  fl_chart: ^1.3.2
   dotted_border: ^3.1.0
-  fluttertoast: ^9.1.0
+  fluttertoast: ^10.0.3
   carousel_slider_plus: ^7.1.2
   scrollable_positioned_list: ^0.3.8
   scrolls_to_top: ^2.1.1
@@ -87,60 +89,60 @@ dependencies:
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
   collection: ^1.19.1
-  fast_immutable_collections: ^11.2.0
+  fast_immutable_collections: ^12.0.2
 
   #Navigation
-  auto_route: ^11.1.0
-  app_links: ^7.2.0
+  auto_route: ^11.2.0
+  app_links: ^7.2.2
 
   #Maps
-  flutter_map: ^8.3.1
-  flutter_map_location_marker: ^10.3.0
+  flutter_map: ^8.3.2
+  flutter_map_location_marker: ^10.4.0
 
   flutter_map_compass: ^1.1.1
-  flutter_map_cache: ^2.1.0
-  flutter_map_animations: ^0.10.0
+  flutter_map_cache: ^2.1.2
+  flutter_map_animations: ^0.11.0
   flutter_compass: ^0.8.1
 
   #Firebase
-  firebase_core: ^4.11.0
-  firebase_performance: ^0.11.6
-  firebase_messaging: ^16.5.0
+  firebase_core: ^5.2.0
+  firebase_performance: ^0.12.2
+  firebase_messaging: ^17.1.0
 
   #Utility
-  intl: ^0.20.2
-  latlong2: ^0.9.1
-  permission_handler: ^12.0.3
+  intl: ^0.20.3
+  latlong2: ^0.10.1
+  permission_handler: ^13.0.2
   package_info_plus: 9.0.1
-  envied: ^1.3.8
+  envied: ^1.3.10
   path_provider: ^2.1.6
   path: ^1.9.1
   device_info_plus: 12.4.0
-  android_id: ^0.5.2
-  crypto: ^3.0.7
+  android_id: ^1.0.0
+  crypto: ^3.0.8
 
   #Audio
   #TODO: bump when just_audio fixes issue: https://github.com/ryanheise/just_audio/issues/1558
-  just_audio: ^0.9.36
+  just_audio: ^0.9.46
   audio_service: ^0.18.19
-  audio_session: ^0.1.21
+  audio_session: ^0.1.25
 
   #Other
   in_app_update: ^5.0.0
-  upgrader: ^13.6.0
+  upgrader: ^14.0.0
   in_app_review: ^2.0.12
   protontime: ^2.0.0
-  logger: ^2.7.0
+  logger: ^2.8.0
   separate: ^1.0.3
   wiredash: ^2.6.1
-  flutter_hooks: ^0.21.3
-  sentry_flutter: ^9.23.0
+  flutter_hooks: ^0.21.4
+  sentry_flutter: ^9.30.2 # 10.x drops CocoaPods (SPM only); the iOS app still uses CocoaPods
   awesome_dio_interceptor: ^1.3.0
 
   #Solvro packages
-  solvro_translator_with_drift_cache_flutter: 0.11.1
-  solvro_translator_core: 0.11.1
-  clarity_flutter: ^1.9.0
+  solvro_translator_with_drift_cache_flutter: ^0.12.0
+  solvro_translator_core: ^0.12.0
+  clarity_flutter: ^1.10.1
   clarity_web: ^1.1.0
 
 dev_dependencies:
@@ -151,39 +153,31 @@ dev_dependencies:
     sdk: flutter
 
   #Storage
-  drift_dev: 2.33.0
+  drift_dev: ^2.35.3
 
   #Lints
-  solvro_config: ^1.9.0
+  solvro_config: ^1.10.0
 
   #CodeGen
-  build_runner: ^2.15.0
-  freezed: ^3.2.5
-  json_serializable: ^6.14.1
-  riverpod_generator: ^4.0.4
-  envied_generator: ^1.3.8
+  build_runner: ^2.16.1 # 2.16.2+ needs analyzer 14; auto_route_generator 10.6 caps analyzer <14
+  freezed: ^4.0.1
+  json_serializable: ^6.15.2
+  riverpod_generator: ^4.0.10
+  envied_generator: ^1.3.10
   flutter_gen_runner: ^5.15.0
-  auto_route_generator: ^10.5.0
-  solvro_translator_generator: 0.11.1
+  auto_route_generator: ^10.6.0
+  solvro_translator_generator: ^0.12.0
 
   melos: ^7.8.1
 
   #Other
   flutter_launcher_icons: ^0.14.4
-  test: ^1.31.0
+  test: ^1.32.0
 
-# auto_route_generator (<=10.5.0) caps analyzer <11 and has no analyzer-12 build yet;
-# the analyzer-12 lint/codegen stack needs analyzer 12, so force it here.
-# Revisit once auto_route_generator ships analyzer-12 support.
 dependency_overrides:
-  analyzer: ^12.0.0
-  # dart_style 3.1.9 requires analyzer ^13; pin to last analyzer-12-compatible release.
-  dart_style: 3.1.8
   # 0.3.0 moved iOS sources to an SPM layout but still has a CocoaPods podspec
   # pointing at Classes/**, so CocoaPods does not build the module.
   flutter_rotation_sensor: 0.2.0
-  # mockito 5.7.0 requires analyzer ^13; pulled in transitively by riverpod_generator.
-  mockito: 5.6.4
 
 melos:
   useRootAsPackage: true

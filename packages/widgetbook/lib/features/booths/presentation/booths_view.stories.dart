@@ -16,7 +16,7 @@ final $default = BoothsViewStory(
   name: "Production view with hardcoded data",
   setup: (context, child, args) => ProviderScope(
     key: const ValueKey("booths_view_story"),
-    overrides: [boothsRepositoryProvider.overrideWith((ref) => Future.value(mockBooths))],
+    overrides: [boothsRepositoryProvider.overrideWith((ref) => Future.syncValue(mockBooths))],
     child: WidgetbookAutoRouteScope(child: child),
   ),
 );
@@ -25,7 +25,7 @@ final $empty = BoothsViewStory(
   name: "Empty state",
   setup: (context, child, args) => ProviderScope(
     key: const ValueKey("booths_view_empty_story"),
-    overrides: [boothsRepositoryProvider.overrideWith((ref) => Future.value(const IListConst([])))],
+    overrides: [boothsRepositoryProvider.overrideWith((ref) => Future.syncValue(const IListConst([])))],
     child: WidgetbookAutoRouteScope(child: child),
   ),
 );

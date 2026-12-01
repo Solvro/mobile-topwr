@@ -4,6 +4,7 @@ import "package:riverpod_annotation/riverpod_annotation.dart";
 
 import "filters_controller.dart";
 
+// ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x
 typedef FilterControllerProvider<T> = $NotifierProvider<FilterController<T>, ISet<T>>;
 
 extension WatchSelectContainsX on WidgetRef {

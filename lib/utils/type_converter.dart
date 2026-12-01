@@ -2,7 +2,6 @@ bool stringToBool(String? text) {
   return text?.toLowerCase() == "true";
 }
 
-// ignore: avoid_positional_boolean_parameters
 String boolToString(bool value) {
   return value ? "true" : "false";
 }

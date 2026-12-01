@@ -30,24 +30,24 @@ Future<IList<MultilayerItem>> multilayerSourceService(Ref ref) async {
     if (layersEnabled.buildingsEnabled)
       ref.watch(buildingsRepositoryProvider.future)
     else
-      Future.value(const <Building>[]),
+      Future.syncValue(const <Building>[]),
     if (layersEnabled.polinkasEnabled)
       ref.watch(polinkasRepositoryProvider.future)
     else
-      Future.value(const <PolinkaStation>[]),
+      Future.syncValue(const <PolinkaStation>[]),
     if (layersEnabled.librariesEnabled)
       ref.watch(librariesRepositoryProvider.future)
     else
-      Future.value(const <Library>[]),
-    if (layersEnabled.aedsEnabled) ref.watch(aedsRepositoryProvider.future) else Future.value(const <Aed>[]),
+      Future.syncValue(const <Library>[]),
+    if (layersEnabled.aedsEnabled) ref.watch(aedsRepositoryProvider.future) else Future.syncValue(const <Aed>[]),
     if (layersEnabled.bicycleShowersEnabled)
       ref.watch(bicycleShowersRepositoryProvider.future)
     else
-      Future.value(const <BicycleShower>[]),
+      Future.syncValue(const <BicycleShower>[]),
     if (layersEnabled.pinkBoxesEnabled)
       ref.watch(pinkBoxesRepositoryProvider.future)
     else
-      Future.value(const <PinkBox>[]),
+      Future.syncValue(const <PinkBox>[]),
   ]);
   final sortedBuildings = _sortBuildingsForBranch(buildings.whereType<Building>(), branch);
   final branchPolinkas = _itemsForBranch(

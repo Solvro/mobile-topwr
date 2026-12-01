@@ -1,5 +1,5 @@
-import "package:flutter/material.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
+import "package:material_ui/material_ui.dart";
 
 part "history_entry.freezed.dart";
 part "history_entry.g.dart";

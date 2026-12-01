@@ -1,10 +1,10 @@
-import "package:flutter/material.dart";
 import "package:flutter_svg/svg.dart";
+import "package:material_ui/material_ui.dart";
 
-import "../../../../../config/ui_config.dart";
-import "../../../../../theme/app_theme.dart";
-import "../../../../../widgets/my_html_widget.dart";
+import "../../../../config/ui_config.dart";
+import "../../../../theme/app_theme.dart";
 import "../../../../utils/context_extensions.dart";
+import "../../../../widgets/my_html_widget.dart";
 
 class AccessibilityInformationCard extends StatelessWidget {
   final Color color;

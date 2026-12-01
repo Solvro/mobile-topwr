@@ -4,10 +4,10 @@ import "dart:io";
 import "dart:ui" as ui;
 
 import "package:crypto/crypto.dart";
-import "package:flutter/material.dart" hide Image;
 import "package:flutter/rendering.dart";
 import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:material_ui/material_ui.dart" hide Image;
 import "package:sqflite_common_ffi/sqflite_ffi.dart";
 import "package:widgetbook/src/test/font_loader.dart";
 import "package:widgetbook/src/test/scenario_metadata.dart";
@@ -371,7 +371,6 @@ void addInt(Map<String, dynamic> properties, String key, int value) {
   if (value != 0) properties[key] = value;
 }
 
-// ignore: avoid_positional_boolean_parameters
 void addBool(Map<String, dynamic> properties, String key, bool value) {
   if (value) properties[key] = value;
 }

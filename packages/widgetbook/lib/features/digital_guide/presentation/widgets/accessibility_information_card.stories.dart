@@ -1,4 +1,4 @@
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:topwr/features/digital_guide/presentation/widgets/accessibility_information_card.dart";
 import "package:topwr/gen/assets.gen.dart";
 import "package:widgetbook/widgetbook.dart";

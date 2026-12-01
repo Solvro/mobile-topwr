@@ -1,7 +1,7 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 import "package:topwr/api_base_rest/shared_models/image_data.dart";
 import "package:topwr/features/about_us_view/data/repository/about_us_repository.dart";
 import "package:topwr/features/academic_calendar/repository/academic_calendar_repo.dart";
@@ -44,6 +44,7 @@ import "package:topwr/features/sks/sks_menu/data/models/sks_menu_response.dart";
 import "package:topwr/features/sks/sks_menu/data/repository/sks_menu_repository.dart";
 import "package:topwr/features/sks/sks_people_live/data/repository/latest_sks_user_data_repo.dart";
 import "package:topwr/l10n/app_localizations.dart";
+import "package:topwr/l10n/localizations_delegates.dart";
 import "package:topwr/theme/app_theme.dart";
 import "package:widgetbook/widgetbook.dart";
 
@@ -78,7 +79,7 @@ final config = Config(
         ),
         levelsWithRegionsRepositoryProvider.overrideWith((ref, buildingData) => const IListConst([])),
         optionalTilesDataRepositoryProvider.overrideWith((ref, buildingId) => const OptionalTilesData()),
-        imageRepositoryProvider.overrideWith((ref, imageID) => Future.value(widgetbookPlaceholderImageUrl)),
+        imageRepositoryProvider.overrideWith((ref, imageID) => Future.syncValue(widgetbookPlaceholderImageUrl)),
         digitalGuideObjectRepositoryProvider.overrideWith(
           (ref, args) => (digitalGuideData: mockDigitalGuideObjectModel, photoUrl: ""),
         ),
@@ -89,17 +90,17 @@ final config = Config(
         guideRepositoryProvider.overrideWith((ref) => mockGuideArticles),
         guideDetailsRepositoryProvider.overrideWith((ref, id) => mockGuideDetails),
         hasInternetConnectionProvider.overrideWith((ref) => Stream.value(true)),
-        historyEntryRepositoryProvider.overrideWith((ref) => Future.value(mockHistoryEntries)),
-        getUsageDaysUseCaseProvider.overrideWith((ref) => Future.value(42)),
+        historyEntryRepositoryProvider.overrideWith((ref) => Future.syncValue(mockHistoryEntries)),
+        getUsageDaysUseCaseProvider.overrideWith((ref) => Future.syncValue(42)),
         multilayerSourceServiceProvider.overrideWith((ref) => mockMultilayerItems),
         newsfeedRepositoryProvider.overrideWith((ref) => mockNewsArticles),
         notificationsRepositoryProvider.overrideWith(WidgetbookNotificationsRepository.new),
         chartRepositoryProvider.overrideWith((ref, parking) => mockParkingChartData),
         parkingsRepositoryProvider.overrideWith((ref) => mockParkings),
-        plannerAdvertContentRepositoryProvider.overrideWith((ref) => Future.value(mockPlannerBanner)),
+        plannerAdvertContentRepositoryProvider.overrideWith((ref) => Future.syncValue(mockPlannerBanner)),
         radioControllerProvider.overrideWith(FakeRadioController.new),
         remoteConfigRepositoryProvider.overrideWith((ref) => mockRemoteConfig),
-        scheduleRepositoryProvider.overrideWith((ref) => Future.value(mockBroadcasts)),
+        scheduleRepositoryProvider.overrideWith((ref) => Future.syncValue(mockBroadcasts)),
         scienceClubDetailsRepositoryProvider.overrideWith((ref, id) => mockScienceClubDetails),
         scienceClubsRepositoryProvider.overrideWith((ref) => mockScienceClubs),
         featureCodesRepositoryProvider.overrideWithValue(const ISetConst({})),
@@ -112,9 +113,12 @@ final config = Config(
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           locale: const Locale("pl"),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: const AppTheme().light,
+          // Same bridge as in the app's main.dart, for third-party widgets on legacy flutter/material.
+          // ignore: deprecated_member_use
+          builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
           home: Material(child: widgetbookMapConfigWrapper(child)),
         ),
       ),

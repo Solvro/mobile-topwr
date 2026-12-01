@@ -5,6 +5,7 @@ import "../../../config/shared_prefs.dart";
 import "../../../utils/timestamp.dart";
 
 // Resuable mixin for creating different timestamp repositories
+// ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x
 mixin TimestampRepository on $AsyncNotifier<Timestamp> {
   @protected
   String get storeKey;

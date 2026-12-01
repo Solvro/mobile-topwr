@@ -1,7 +1,7 @@
 import "dart:async";
 
-import "package:flutter/material.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../hooks/use_effect_on_init.dart";
 import "../business/in_app_rating_service_provider.dart";

@@ -21,6 +21,9 @@ extension RefIntervalRefreshX on Ref {
 extension RefRegisterForNotificationsX on Ref {
   Future<String?> _getTokenSafe() async {
     try {
+      // getToken is deprecated in firebase_messaging 17 in favour of register()/onRegistered, but those return
+      // a Firebase Installation ID instead of an FCM token; the SKS backend still sends by FCM token.
+      // ignore: deprecated_member_use
       return await FirebaseMessaging.instance.getToken(vapidKey: kIsWeb ? Env.vapidWebPubKey : null);
     } on Exception {
       return null;

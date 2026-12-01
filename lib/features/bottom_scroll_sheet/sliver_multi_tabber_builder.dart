@@ -1,11 +1,12 @@
 import "dart:async";
 
-import "package:flutter/material.dart";
-import "package:flutter_hooks/flutter_hooks.dart";
+import "package:flutter_hooks/flutter_hooks.dart" hide useTabController;
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../config/map_view_config.dart";
 import "../../config/ui_config.dart";
+import "../../hooks/use_tab_controller.dart";
 import "../../services/haptics/app_haptics.dart";
 import "../../theme/app_theme.dart";
 import "../../utils/context_extensions.dart";

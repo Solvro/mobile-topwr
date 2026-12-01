@@ -3,8 +3,8 @@ import "package:flutter_riverpod/flutter_riverpod.dart";
 
 import "../../../../api_base_rest/client/dio_client.dart";
 import "../../../../config/env.dart";
-import "../../../../features/remote_config/data/repository/remote_config_repository.dart";
 import "../../../../utils/get_device_id.dart";
+import "../../../remote_config/data/repository/remote_config_repository.dart";
 
 extension DioFetchSksFavouriteDishes on Ref {
   Future<void> toggleSubscription(String dishId, {required bool isSubscribed}) async {

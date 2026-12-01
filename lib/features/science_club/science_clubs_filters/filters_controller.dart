@@ -19,6 +19,7 @@ part "filters_controller.g.dart";
 
 final focusFirstCardProvider = StateProvider<bool>((ref) => false);
 
+// ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x
 mixin FilterController<T> on $Notifier<ISet<T>> {
   ISet<T> build() {
     return const ISet.empty();

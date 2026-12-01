@@ -1,6 +1,6 @@
 // ignore_for_file: solvro_config/avoid_hardcoded_color
 
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../features/parkings/parking_chart/utils/range_hour_points.dart";
 import "../theme/colors.dart";

@@ -1,6 +1,6 @@
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
-import "../../../../theme/colors.dart";
+import "../../../theme/colors.dart";
 
 class RectThumbShape extends SliderComponentShape {
   const RectThumbShape({required this.width, required this.height});

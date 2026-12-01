@@ -2,11 +2,11 @@ include: package:solvro_config/app.yaml
 
 plugins:
   riverpod_lint:
-    version: ^3.1.4-dev.3
+    version: ^3.2.0
     diagnostics:
       provider_dependencies: false # this works weirdly
   solvro_config:
-    version: ^1.8.4-dev
+    version: ^1.10.0
     diagnostics:
       provider_dependencies: false # this works weirdly
     haptic_wrappers:
@@ -43,3 +43,19 @@ plugins:
 analyzer:
   errors:
     unsafe_variance: ignore
+    # solvro_config reads haptic_wrappers/haptic_owning_widgets from this file itself;
+    # the Dart 3.14 analyzer doesn't know these plugin keys and warns about them.
+    unsupported_option: ignore
+  exclude:
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+linter:
+  rules:
+    # Added in total_lints 3.14 and contradicts unnecessary_await_in_return (also enabled):
+    # `return x` trips this rule while `return await x` trips the other one.
+    async_return_with_no_await: false

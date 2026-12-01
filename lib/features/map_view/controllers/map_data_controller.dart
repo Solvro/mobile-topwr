@@ -6,6 +6,7 @@ import "controllers_set.dart";
 
 typedef MapDataControllerState<T extends GoogleNavigable> = ({IList<T> data, bool isFilterStrEmpty});
 
+// ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x
 mixin MapDataController<T extends GoogleNavigable> on $AsyncNotifier<MapDataControllerState<T>> {
   var _textFieldFilterText = "";
   late final MapControllers<T> mapControllers;

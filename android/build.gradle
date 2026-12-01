@@ -25,6 +25,12 @@ rootProject.buildDir = '../build'
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
+// flutter_rotation_sensor 0.2.0 uses SDK 35, but native_device_orientation requires 36.
+project(':flutter_rotation_sensor') {
+    plugins.withId('com.android.library') {
+        androidComponents.finalizeDsl { dsl -> dsl.compileSdk = 36 }
+    }
+}
 subprojects {
     project.evaluationDependsOn(':app')
 }

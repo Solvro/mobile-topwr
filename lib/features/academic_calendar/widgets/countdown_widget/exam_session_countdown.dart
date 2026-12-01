@@ -1,8 +1,8 @@
 import "dart:async";
 
 import "package:auto_size_text/auto_size_text.dart";
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../../config/ui_config.dart";
 import "../../../../config/url_config.dart";

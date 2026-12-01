@@ -1,7 +1,7 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 import "package:package_info_plus/package_info_plus.dart";
 import "package:shared_preferences/shared_preferences.dart";
 import "package:topwr/features/booths/data/models/booth.dart";
@@ -11,6 +11,7 @@ import "package:topwr/features/navigation_tab_view/navigation_tab_view.dart";
 import "package:topwr/features/remote_config/data/models/remote_config.dart";
 import "package:topwr/features/remote_config/data/repository/remote_config_repository.dart";
 import "package:topwr/l10n/app_localizations.dart";
+import "package:topwr/l10n/localizations_delegates.dart";
 import "package:topwr/theme/app_theme.dart";
 
 void main() {
@@ -28,8 +29,8 @@ void main() {
 
     final container = ProviderContainer(
       overrides: [
-        boothsRepositoryProvider.overrideWith((ref) => Future.value(_testBooths)),
-        remoteConfigRepositoryProvider.overrideWith((ref) => Future.value(_remoteConfigWithBooths)),
+        boothsRepositoryProvider.overrideWith((ref) => Future.syncValue(_testBooths)),
+        remoteConfigRepositoryProvider.overrideWith((ref) => Future.syncValue(_remoteConfigWithBooths)),
       ],
     );
     addTearDown(container.dispose);
@@ -40,7 +41,7 @@ void main() {
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           locale: const Locale("pl"),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: const AppTheme().light,
           home: const NavigationTabView(),
@@ -60,7 +61,7 @@ void main() {
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           locale: const Locale("pl"),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: const AppTheme().light,
           home: const BoothsView(),
@@ -85,7 +86,7 @@ void main() {
     );
 
     final container = ProviderContainer(
-      overrides: [remoteConfigRepositoryProvider.overrideWith((ref) => Future.value(_remoteConfigWithoutBooths))],
+      overrides: [remoteConfigRepositoryProvider.overrideWith((ref) => Future.syncValue(_remoteConfigWithoutBooths))],
     );
     addTearDown(container.dispose);
 
@@ -95,7 +96,7 @@ void main() {
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           locale: const Locale("pl"),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: const AppTheme().light,
           home: const NavigationTabView(),

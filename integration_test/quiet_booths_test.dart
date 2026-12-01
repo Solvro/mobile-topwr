@@ -3,9 +3,9 @@ library;
 
 import "package:drift/drift.dart";
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:integration_test/integration_test.dart";
+import "package:material_ui/material_ui.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 import "package:solvro_translator_core/solvro_translator_core.dart";
 import "package:topwr/config/nav_bar_config.dart";
@@ -22,21 +22,21 @@ import "package:topwr/services/translations_service/data/preferred_lang_reposito
 class _MockPreferredLanguageRepository extends PreferredLanguageRepository {
   @override
   Future<SolvroLocale?> build() {
-    return Future.value(SolvroLocale.pl);
+    return Future.syncValue(SolvroLocale.pl);
   }
 }
 
 class _MockBranchRepository extends BranchRepository {
   @override
   Future<Branch?> build() {
-    return Future.value(Branch.main);
+    return Future.syncValue(Branch.main);
   }
 }
 
 class _MockLocalChangelogRepository extends LocalChangelogRepository {
   @override
   Future<bool?> build(String appVersion) {
-    return Future.value(true);
+    return Future.syncValue(true);
   }
 }
 
@@ -62,8 +62,8 @@ void main() {
       preferredLanguageRepositoryProvider.overrideWith(_MockPreferredLanguageRepository.new),
       branchRepositoryProvider.overrideWith(_MockBranchRepository.new),
       localChangelogRepositoryProvider.overrideWith2((_) => _MockLocalChangelogRepository()),
-      remoteConfigRepositoryProvider.overrideWith((ref) => Future.value(_remoteConfigWithBooths)),
-      boothsRepositoryProvider.overrideWith((ref) => Future.value(_testBooths)),
+      remoteConfigRepositoryProvider.overrideWith((ref) => Future.syncValue(_remoteConfigWithBooths)),
+      boothsRepositoryProvider.overrideWith((ref) => Future.syncValue(_testBooths)),
     ];
   }
 

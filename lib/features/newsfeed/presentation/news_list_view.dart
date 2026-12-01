@@ -1,11 +1,10 @@
 import "package:auto_route/auto_route.dart";
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter/semantics.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 import "package:solvro_translator_core/solvro_translator_core.dart";
 
-import "../../../../widgets/my_error_widget.dart";
 import "../../../api_base_rest/shared_models/image_data.dart";
 import "../../../config/ui_config.dart";
 import "../../../config/url_config.dart";
@@ -13,6 +12,7 @@ import "../../../services/translations_service/data/preferred_lang_repository.da
 import "../../../utils/context_extensions.dart";
 import "../../../utils/launch_url_util.dart";
 import "../../../widgets/detail_views/detail_view_app_bar.dart";
+import "../../../widgets/my_error_widget.dart";
 import "../../../widgets/my_text_button.dart";
 import "../../../widgets/wide_tile_card.dart";
 import "../../departments/departments_view/widgets/departments_view_loading.dart";

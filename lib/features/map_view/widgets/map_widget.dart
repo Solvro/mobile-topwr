@@ -1,11 +1,11 @@
 import "dart:async";
 
 import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:flutter_map/flutter_map.dart";
 import "package:flutter_map_cache/flutter_map_cache.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:http_cache_drift_store/http_cache_drift_store.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../config/map_view_config.dart";
 import "../../../services/haptics/app_haptics.dart";

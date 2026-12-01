@@ -1,7 +1,7 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:material_ui/material_ui.dart";
 import "package:topwr/features/radio_luz/data/models/history_entry.dart";
 import "package:topwr/features/radio_luz/data/repository/history_entry_repository.dart";
 

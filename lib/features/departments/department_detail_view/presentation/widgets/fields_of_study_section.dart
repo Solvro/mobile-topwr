@@ -1,5 +1,5 @@
+import "package:cupertino_ui/cupertino_ui.dart";
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/cupertino.dart";
 
 import "../../../../../theme/app_theme.dart";
 import "../../../../../utils/context_extensions.dart";

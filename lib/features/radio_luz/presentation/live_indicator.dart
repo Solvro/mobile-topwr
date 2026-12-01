@@ -1,7 +1,5 @@
-import "dart:async";
-
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
+import "package:material_ui/material_ui.dart";
 
 class LiveIndicator extends HookWidget {
   final Widget child;
@@ -37,7 +35,7 @@ class LiveIndicator extends HookWidget {
     );
 
     useEffect(() {
-      unawaited(controller.repeat());
+      controller.repeat();
       return controller.stop;
     }, [controller]);
 

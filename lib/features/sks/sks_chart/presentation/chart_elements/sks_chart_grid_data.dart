@@ -1,5 +1,5 @@
+import "package:cupertino_ui/cupertino_ui.dart";
 import "package:fl_chart/fl_chart.dart";
-import "package:flutter/cupertino.dart";
 
 import "../../../../parkings/parking_chart/chart_elements/chart_grid.dart";
 
