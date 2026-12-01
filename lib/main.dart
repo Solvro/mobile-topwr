@@ -3,9 +3,9 @@ import "dart:io";
 
 import "package:audio_service/audio_service.dart";
 import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 import "package:package_info_plus/package_info_plus.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 import "package:sentry_flutter/sentry_flutter.dart";
@@ -14,6 +14,7 @@ import "package:wiredash/wiredash.dart";
 
 import "api_base_rest/client/offline_error.dart";
 import "config/env.dart";
+import "config/localizations_delegates.dart";
 import "config/ui_config.dart";
 import "config/wiredash.dart";
 import "features/analytics/data/app_analytics.dart";
@@ -123,11 +124,17 @@ class MyApp extends HookConsumerWidget {
             theme: context.wiredashTheme,
             child: MaterialApp.router(
               locale: Locale(currentLocale.value?.name ?? SolvroLocale.pl.name),
-              builder: (context, child) => KillSwitchOverlay(
-                child: InAppReviewWidget(child: UpdateDialogWrapper(child: child!)),
-              ),
+              builder: (context, child) =>
+                  // Third-party packages still built on the legacy `package:flutter/material.dart`
+                  // need its Theme and MaterialLocalizations; remove once they migrate to material_ui.
+                  // ignore: deprecated_member_use
+                  MaterialUiCompatibilityBridge(
+                    child: KillSwitchOverlay(
+                      child: InAppReviewWidget(child: UpdateDialogWrapper(child: child!)),
+                    ),
+                  ),
               title: MyAppConfig.title,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              localizationsDelegates: appLocalizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: const AppTheme().light,
               debugShowCheckedModeBanner: false,

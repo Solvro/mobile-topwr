@@ -1,8 +1,8 @@
 import "dart:async";
 
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:fluttertoast/fluttertoast.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../services/haptics/app_haptics.dart";
 import "../../../theme/app_theme.dart";
@@ -25,7 +25,6 @@ class MapLayerCheckbox extends ConsumerWidget {
     final areOnlyOneEnabled = ref.watch(areOnlyOneLayerEnabledProvider).value ?? true;
     final checkboxDisabled = value && areOnlyOneEnabled;
 
-    // ignore: avoid_positional_boolean_parameters
     void onChanged(bool? value) {
       if (value != null) {
         unawaited(ref.read(localLayersRepositoryProvider(option).notifier).setMode(newValue: value));

@@ -1,8 +1,8 @@
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:freezed_annotation/freezed_annotation.dart";
+import "package:material_ui/material_ui.dart";
 
-import "../../../../../utils/context_extensions.dart";
+import "../../../../utils/context_extensions.dart";
 import "../../../../utils/watch_locale.dart";
 
 part "sci_club_type.g.dart";

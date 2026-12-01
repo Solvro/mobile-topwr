@@ -1,5 +1,5 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:topwr/features/departments/departments_view/data/models/department.dart";
 import "package:topwr/features/science_club/science_club_detail_view/widgets/tags_section.dart";
 import "package:topwr/features/science_club/science_clubs_filters/model/tags.dart";

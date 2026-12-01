@@ -1,5 +1,5 @@
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "splash_screen_controller.dart";
 import "widgets/flutter_splash_screen.dart";

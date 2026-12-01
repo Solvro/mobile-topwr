@@ -3,9 +3,9 @@ library;
 
 import "package:drift/drift.dart";
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:integration_test/integration_test.dart";
+import "package:material_ui/material_ui.dart";
 import "package:riverpod_annotation/riverpod_annotation.dart";
 import "package:solvro_translator_core/solvro_translator_core.dart";
 import "package:topwr/config/ui_config.dart";
@@ -29,17 +29,17 @@ import "package:topwr/widgets/wide_tile_card.dart";
 
 class _MockPreferredLanguageRepository extends PreferredLanguageRepository {
   @override
-  Future<SolvroLocale?> build() => Future.value(SolvroLocale.pl);
+  Future<SolvroLocale?> build() => Future.syncValue(SolvroLocale.pl);
 }
 
 class _MockBranchRepository extends BranchRepository {
   @override
-  Future<Branch?> build() => Future.value(Branch.main);
+  Future<Branch?> build() => Future.syncValue(Branch.main);
 }
 
 class _MockLocalChangelogRepository extends LocalChangelogRepository {
   @override
-  Future<bool?> build(String appVersion) => Future.value(true);
+  Future<bool?> build(String appVersion) => Future.syncValue(true);
 }
 
 final _activityDaysEvent = ActivityDaysResponse(
@@ -92,7 +92,7 @@ void main() {
     branchRepositoryProvider.overrideWith(_MockBranchRepository.new),
     localChangelogRepositoryProvider.overrideWith2((_) => _MockLocalChangelogRepository()),
     isActivityDaysActiveProvider.overrideWith((ref) => true),
-    remoteConfigRepositoryProvider.overrideWith((ref) => Future.value(_remoteConfig)),
+    remoteConfigRepositoryProvider.overrideWith((ref) => Future.syncValue(_remoteConfig)),
     activityDaysRepositoryProvider.overrideWith((ref) => _activityDaysEvent),
     activityDaysTimetableRepositoryProvider.overrideWith((ref) => _activityDaysEntries),
     dasStandsRepositoryProvider.overrideWith((ref) => const IListConst([_activityDaysStand])),

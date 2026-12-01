@@ -1,8 +1,8 @@
 import "dart:async";
 
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:fluttertoast/fluttertoast.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../../firebase_init.dart" show requestFCMPermission;
 import "../../../../theme/colors.dart";

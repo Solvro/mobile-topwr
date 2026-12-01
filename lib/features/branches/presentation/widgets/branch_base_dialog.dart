@@ -1,4 +1,4 @@
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../../utils/context_extensions.dart";
 import "../../../digital_guide/tabs/accessibility_dialog/presentation/red_dialog.dart";

@@ -1,9 +1,9 @@
 import "dart:async";
 
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:just_audio/just_audio.dart";
 import "package:logger/logger.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../../../../config/ui_config.dart";
 import "../../../../../../services/haptics/app_haptics.dart";

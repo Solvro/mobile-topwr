@@ -1,10 +1,10 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:flutter_riverpod/misc.dart" show Override;
 import "package:flutter_test/flutter_test.dart";
-
+import "package:material_ui/material_ui.dart";
 import "package:topwr/config/env.dart";
+import "package:topwr/config/localizations_delegates.dart";
 import "package:topwr/features/feature_codes/data/feature_codes_repository.dart";
 import "package:topwr/features/remote_config/data/models/remote_config.dart";
 import "package:topwr/features/remote_config/data/repository/remote_config_repository.dart";
@@ -24,7 +24,7 @@ void main() {
 
   List<Override> overrides({required ISet<String> featureCodes, required RemoteConfig remoteConfig}) => [
     featureCodesRepositoryProvider.overrideWithValue(featureCodes),
-    remoteConfigRepositoryProvider.overrideWith((ref) => Future.value(remoteConfig)),
+    remoteConfigRepositoryProvider.overrideWith((ref) => Future.syncValue(remoteConfig)),
   ];
 
   group("solvroBoardTermEndProvider", () {
@@ -83,7 +83,7 @@ void main() {
           ),
           child: const MaterialApp(
             locale: Locale("pl"),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: SolvroBoardTermCountdown()),
           ),
@@ -126,7 +126,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale("pl"),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: MediaQuery(
           data: const MediaQueryData(size: Size(320, 640), textScaler: TextScaler.linear(1.6)),

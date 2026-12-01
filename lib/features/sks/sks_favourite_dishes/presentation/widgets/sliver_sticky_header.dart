@@ -1,8 +1,8 @@
 import "dart:math" as math;
 
 import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:flutter/rendering.dart";
+import "package:material_ui/material_ui.dart";
 
 // Based on the Flutter issue workaround discussed here:
 // https://github.com/flutter/flutter/issues/44557#issuecomment-664416718

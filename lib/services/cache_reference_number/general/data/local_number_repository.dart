@@ -1,8 +1,9 @@
 import "package:riverpod_annotation/riverpod_annotation.dart";
 import "package:shared_preferences/shared_preferences.dart";
 
-import "../../../../../../config/shared_prefs.dart";
+import "../../../../config/shared_prefs.dart";
 
+// ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x
 mixin LocalCacheRefNumberRepositoryMixin on $AsyncNotifier<int?> {
   String get prefsKEY;
 

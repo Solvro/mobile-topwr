@@ -1,12 +1,12 @@
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:logger/logger.dart";
+import "package:material_ui/material_ui.dart";
 import "package:solvro_translator_core/solvro_translator_core.dart";
 
-import "../../../../config/ui_config.dart";
-import "../../../../theme/app_theme.dart";
+import "../../../config/ui_config.dart";
 import "../../../services/haptics/app_haptics.dart";
 import "../../../services/translations_service/data/preferred_lang_repository.dart";
+import "../../../theme/app_theme.dart";
 import "../../../utils/context_extensions.dart";
 import "../../digital_guide/tabs/accessibility_dialog/presentation/red_dialog.dart";
 

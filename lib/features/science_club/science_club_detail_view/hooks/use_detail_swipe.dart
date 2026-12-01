@@ -1,8 +1,9 @@
 import "dart:async";
 
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
+import "package:material_ui/material_ui.dart";
+
 import "../../science_clubs_view/model/science_clubs.dart";
 
 typedef DetailSwipeController = ({
@@ -20,7 +21,7 @@ DetailSwipeController useDetailSwipe(IList<ScienceClub> clubList, int initialInd
   bool isValidSwipe(double dx, double dy) => dx.abs() > 40 && dx.abs() > dy.abs() * 2.0;
 
   void navigateTo(int page) {
-    unawaited(pageController.animateToPage(page, duration: const Duration(milliseconds: 150), curve: Curves.easeInOut));
+    pageController.animateToPage(page, duration: const Duration(milliseconds: 150), curve: Curves.easeInOut);
   }
 
   void bounceAtEdge(double dx) {

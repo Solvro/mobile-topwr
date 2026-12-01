@@ -15,8 +15,10 @@ abstract class GoogleNavigable {
 typedef SourceRepositoryProv<T> = $FutureModifier<IList<T>>;
 
 typedef MapDataProv<T extends GoogleNavigable> =
+    // ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x
     $AsyncNotifierProvider<MapDataController<T>, MapDataControllerState<T>>;
 
+// ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x
 typedef ActiveMarkerProv<T extends GoogleNavigable> = $NotifierProvider<ActiveMarkerController<T>, T?>;
 
 // ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x

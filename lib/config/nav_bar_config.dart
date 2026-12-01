@@ -1,5 +1,5 @@
 import "package:auto_route/auto_route.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../features/bottom_nav_bar/bottom_nav_bar_icon_icons.icons.dart";
 import "../features/navigator/app_router.dart";

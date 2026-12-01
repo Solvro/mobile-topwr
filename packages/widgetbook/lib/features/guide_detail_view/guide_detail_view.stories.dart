@@ -4,7 +4,7 @@ import "package:topwr/features/guide_detail_view/data/repository/guide_details_r
 import "package:topwr/features/guide_detail_view/guide_detail_view.dart";
 import "package:widgetbook/widgetbook.dart";
 
-import "../../../widgetbook_mocks.dart";
+import "../../widgetbook_mocks.dart";
 
 part "guide_detail_view.stories.g.dart";
 

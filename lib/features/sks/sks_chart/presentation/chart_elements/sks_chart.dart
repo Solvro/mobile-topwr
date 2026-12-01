@@ -1,6 +1,6 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
 import "package:fl_chart/fl_chart.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../../../config/ui_config.dart";
 import "../../../../../theme/app_theme.dart";

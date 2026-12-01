@@ -1,7 +1,5 @@
-import "dart:async";
-
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
+import "package:material_ui/material_ui.dart";
 
 class DeeplinkScrollToSection {
   DeeplinkScrollToSection({required this.scrollController, this.sectionId});
@@ -23,7 +21,7 @@ class DeeplinkScrollToSection {
     final key = _sectionKeys[sectionId];
     if (key == null || key.currentContext == null) return;
 
-    unawaited(Scrollable.ensureVisible(key.currentContext!, duration: duration, curve: Curves.easeInOut));
+    Scrollable.ensureVisible(key.currentContext!, duration: duration, curve: Curves.easeInOut);
   }
 
   bool get shouldScroll => sectionId != null && sectionId! > 0 && _sectionKeys.containsKey(sectionId);

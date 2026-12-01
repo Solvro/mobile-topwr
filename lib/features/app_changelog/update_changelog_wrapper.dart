@@ -1,6 +1,6 @@
 import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../firebase_init.dart" show requestFCMPermission;
 import "../../hooks/use_effect_on_init.dart";

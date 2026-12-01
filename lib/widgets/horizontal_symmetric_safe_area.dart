@@ -1,8 +1,8 @@
 import "dart:math";
 
 import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../features/home_view/widgets/web_version_prompt.dart";
 import "../features/navigator/app_router.dart";

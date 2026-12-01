@@ -1,6 +1,6 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 import "package:topwr/features/digital_guide/presentation/widgets/accessibility_information_cards_list.dart";
 import "package:topwr/features/digital_guide/tabs/accessibility_dialog/data/active_accessibility_modes_repository.dart";
 import "package:topwr/features/digital_guide/tabs/accessibility_dialog/data/modes.dart";

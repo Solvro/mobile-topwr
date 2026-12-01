@@ -1,6 +1,7 @@
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart";
+import "package:material_ui/material_ui.dart";
+
 import "../features/about_us_view/utils/html_util_extensions.dart";
 import "../theme/app_theme.dart";
 import "../utils/html_to_plain_text.dart";

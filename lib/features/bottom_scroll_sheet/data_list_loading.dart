@@ -1,4 +1,4 @@
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../config/map_view_config.dart";
 import "../../widgets/loading_widgets/specific_imitations/wide_tile_loading.dart";

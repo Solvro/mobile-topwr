@@ -12,6 +12,7 @@ typedef ClearCacheCallback = Future<void> Function();
 extension FlushCacheUseCaseX on WidgetRef {
   Future<void> flushAllCacheIfNeededByReferenceNumber<T extends LocalCacheRefNumberRepositoryMixin>(
     BuildContext context,
+    // ignore: invalid_use_of_internal_member, caused by migration to riverpod 3.x
     $AsyncNotifierProvider<T, int?> localCacheRefNumberRepoProvider,
     RemoteCacheRefNumberRepositoryType remoteCacheRefNumberRepoProvider,
     ClearCacheCallback clearCacheCallback,

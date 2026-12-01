@@ -1,4 +1,4 @@
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 class HexColor extends Color {
   /// hexString starts with #, and then 6 or 8 chars long

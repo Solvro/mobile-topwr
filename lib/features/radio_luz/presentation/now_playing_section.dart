@@ -1,5 +1,5 @@
-import "package:flutter/material.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../config/ui_config.dart";
 import "../../../services/haptics/app_haptics.dart";

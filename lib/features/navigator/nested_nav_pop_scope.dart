@@ -1,8 +1,8 @@
 import "dart:async";
 
 import "package:auto_route/auto_route.dart";
-import "package:flutter/material.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../config/nav_bar_config.dart";
 import "../../services/pop_scope/use_block_pop.dart";

@@ -2,16 +2,16 @@ import "dart:async";
 
 import "package:auto_route/auto_route.dart";
 import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 import "package:solvro_translator_core/solvro_translator_core.dart";
 
-import "../../../../../widgets/detail_views/detail_view_app_bar.dart";
-import "../../../../config/ui_config.dart";
-import "../../../../theme/app_theme.dart";
-import "../../../../utils/context_extensions.dart";
+import "../../config/ui_config.dart";
 import "../../services/haptics/app_haptics.dart";
 import "../../services/translations_service/data/preferred_lang_repository.dart";
+import "../../theme/app_theme.dart";
+import "../../utils/context_extensions.dart";
+import "../../widgets/detail_views/detail_view_app_bar.dart";
 import "../../widgets/horizontal_symmetric_safe_area.dart";
 import "../branches/data/model/branch.dart";
 import "../branches/data/repository/branch_repository.dart";

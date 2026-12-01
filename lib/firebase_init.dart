@@ -14,6 +14,7 @@ Future<void> firebaseInit() async {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
     if (kDebugMode) {
+      // ignore: deprecated_member_use, see RefRegisterForNotificationsX._getTokenSafe
       unawaited(FirebaseMessaging.instance.getToken(vapidKey: kIsWeb ? Env.vapidWebPubKey : null).then(Logger().i));
     }
   } on Exception {

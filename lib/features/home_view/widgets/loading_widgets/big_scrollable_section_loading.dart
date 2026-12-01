@@ -1,4 +1,4 @@
-import "package:flutter/cupertino.dart";
+import "package:cupertino_ui/cupertino_ui.dart";
 
 import "../../../../config/ui_config.dart";
 import "../../../../widgets/loading_widgets/scrolable_loader_builder.dart";

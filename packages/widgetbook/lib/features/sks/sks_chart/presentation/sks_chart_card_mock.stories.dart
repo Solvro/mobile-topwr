@@ -1,5 +1,5 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:topwr/features/sks/sks_chart/data/models/sks_chart_data.dart";
 import "package:topwr/features/sks/sks_chart/presentation/sks_chart_card.dart";
 import "package:topwr/features/sks/sks_people_live/data/models/sks_user_data.dart";

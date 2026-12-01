@@ -1,7 +1,7 @@
 import "dart:async";
 
-import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../../../theme/app_theme.dart";
 import "../../../../analytics/data/clarity.dart";
@@ -17,7 +17,6 @@ class ModeCheckbox extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final value = ref.watch(accessibilityModeServiceProvider(mode));
 
-    // ignore: avoid_positional_boolean_parameters
     void onChanged(bool? value) {
       if (value != null) {
         unawaited(ref.read(accessibilityModeServiceProvider(mode).notifier).setMode(newValue: value));

@@ -1,8 +1,8 @@
 // ignore_for_file: solvro_config/cognitive_complexity if it works, do not touch it. But if someone is going to fix/tweak/change that, then in such case, pls remove rule override and do a nice cleanup
 
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../map_view/controllers/bottom_sheet_controller.dart";
 

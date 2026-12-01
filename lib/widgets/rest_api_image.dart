@@ -1,4 +1,4 @@
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../api_base_rest/shared_models/image_data.dart";
 import "my_cached_image.dart";

@@ -3,3 +3,16 @@ include: package:solvro_config/app.yaml
 analyzer:
   errors:
     unsafe_variance: ignore
+  exclude:
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+linter:
+  rules:
+    # Added in total_lints 3.14 and contradicts unnecessary_await_in_return (also enabled):
+    # `return x` trips this rule while `return await x` trips the other one.
+    async_return_with_no_await: false

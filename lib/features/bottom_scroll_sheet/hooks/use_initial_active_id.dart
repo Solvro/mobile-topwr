@@ -1,7 +1,7 @@
 import "package:collection/collection.dart";
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../utils/unwaited_microtask.dart";
 import "../../map_view/controllers/active_map_marker_cntrl.dart";

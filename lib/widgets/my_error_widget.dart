@@ -1,7 +1,7 @@
-import "package:flutter/material.dart";
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:logger/logger.dart";
 import "package:lottie/lottie.dart";
+import "package:material_ui/material_ui.dart";
 import "package:sentry_flutter/sentry_flutter.dart";
 
 import "../api_base_rest/client/offline_error.dart";

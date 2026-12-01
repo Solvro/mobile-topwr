@@ -1,5 +1,5 @@
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:topwr/features/sks/sks_menu/data/models/dish_category_enum.dart";
 import "package:topwr/features/sks/sks_menu/data/models/sks_menu_data.dart";
 import "package:topwr/features/sks/sks_menu/presentation/widgets/sks_menu_section.dart";

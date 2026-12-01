@@ -4,8 +4,8 @@ import "package:riverpod_annotation/riverpod_annotation.dart";
 
 import "../../../../../api_base_rest/client/dio_client.dart";
 import "../../../../../config/env.dart";
-import "../../../../../features/remote_config/data/repository/remote_config_repository.dart";
 import "../../../../../utils/ref_extensions.dart";
+import "../../../../remote_config/data/repository/remote_config_repository.dart";
 import "../models/sks_user_data.dart";
 import "../sks_people_live_config.dart";
 

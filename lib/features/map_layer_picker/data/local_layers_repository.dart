@@ -2,9 +2,9 @@ import "dart:async";
 
 import "package:riverpod_annotation/riverpod_annotation.dart";
 
-import "../../../../../config/shared_prefs.dart";
+import "../../../config/shared_prefs.dart";
 
-import "./layer_options.dart";
+import "layer_options.dart";
 
 part "local_layers_repository.g.dart";
 

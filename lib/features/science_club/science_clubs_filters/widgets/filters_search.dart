@@ -1,9 +1,12 @@
 import "dart:async";
 
 import "package:anim_search_bar/anim_search_bar.dart";
-import "package:flutter/material.dart";
+// anim_search_bar is still built on the legacy flutter/material and needs a legacy Material ancestor.
+// ignore: deprecated_member_use, migrate_design_widgets
+import "package:flutter/material.dart" as legacy show Material, MaterialType;
 import "package:flutter_hooks/flutter_hooks.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
+import "package:material_ui/material_ui.dart";
 
 import "../../../../config/ui_config.dart";
 import "../../../../theme/app_theme.dart";
@@ -34,28 +37,31 @@ class FiltersSearch extends HookConsumerWidget {
         button: true,
         container: true,
         child: ExcludeSemantics(
-          child: AnimSearchBar(
-            width: expandedWidth,
-            textController: textController,
-            onSuffixTap: () {},
-            onChanged: (res) {
-              ref.read(searchFiltersControllerProvider.notifier).onTextChanged(res);
-            }, // I had to fork the lib and add this callback myself 😭
-            textFieldColor: context.colorScheme.surfaceTint,
-            textFieldIconColor: context.colorScheme.onTertiary,
-            color: context.colorScheme.surface,
-            autoFocus: true,
-            searchIconColor: context.colorScheme.onTertiary,
-            helpText: context.localize.search,
-            boxShadow: false,
-            searchBarOpen: (int x) {
-              isExpanded.value = x == 1; // this lib is stupid as f...
-              textController.text = ref.read(searchFiltersControllerProvider);
-              unawaited(ref.trackEvent(ClarityEvents.searchSciClubFilters));
-            },
-            height: 48,
-            clearOnSuffixTap: true,
-            closeOnSubmit: false,
+          child: legacy.Material(
+            type: legacy.MaterialType.transparency,
+            child: AnimSearchBar(
+              width: expandedWidth,
+              textController: textController,
+              onSuffixTap: () {},
+              onChanged: (res) {
+                ref.read(searchFiltersControllerProvider.notifier).onTextChanged(res);
+              }, // I had to fork the lib and add this callback myself 😭
+              textFieldColor: context.colorScheme.surfaceTint,
+              textFieldIconColor: context.colorScheme.onTertiary,
+              color: context.colorScheme.surface,
+              autoFocus: true,
+              searchIconColor: context.colorScheme.onTertiary,
+              helpText: context.localize.search,
+              boxShadow: false,
+              searchBarOpen: (int x) {
+                isExpanded.value = x == 1; // this lib is stupid as f...
+                textController.text = ref.read(searchFiltersControllerProvider);
+                unawaited(ref.trackEvent(ClarityEvents.searchSciClubFilters));
+              },
+              height: 48,
+              clearOnSuffixTap: true,
+              closeOnSubmit: false,
+            ),
           ),
         ),
       ),

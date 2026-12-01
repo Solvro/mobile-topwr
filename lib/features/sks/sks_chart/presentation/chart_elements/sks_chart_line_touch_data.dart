@@ -1,7 +1,7 @@
 import "package:collection/collection.dart";
+import "package:cupertino_ui/cupertino_ui.dart";
 import "package:fast_immutable_collections/fast_immutable_collections.dart";
 import "package:fl_chart/fl_chart.dart";
-import "package:flutter/cupertino.dart";
 
 import "../../../../../theme/app_theme.dart";
 import "../../../../../utils/datetime_utils.dart";
