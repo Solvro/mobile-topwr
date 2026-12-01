@@ -1,6 +1,6 @@
 import "package:material_ui/material_ui.dart";
 
-import "app_localizations.dart";
+import "../l10n/app_localizations.dart";
 
 /// Use instead of `AppLocalizations.localizationsDelegates`.
 ///

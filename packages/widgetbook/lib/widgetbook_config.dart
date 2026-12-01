@@ -3,6 +3,7 @@ import "package:flutter/services.dart";
 import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:material_ui/material_ui.dart";
 import "package:topwr/api_base_rest/shared_models/image_data.dart";
+import "package:topwr/config/localizations_delegates.dart";
 import "package:topwr/features/about_us_view/data/repository/about_us_repository.dart";
 import "package:topwr/features/academic_calendar/repository/academic_calendar_repo.dart";
 import "package:topwr/features/activity_days/data/repository/activity_days_media_repository.dart";
@@ -44,7 +45,6 @@ import "package:topwr/features/sks/sks_menu/data/models/sks_menu_response.dart";
 import "package:topwr/features/sks/sks_menu/data/repository/sks_menu_repository.dart";
 import "package:topwr/features/sks/sks_people_live/data/repository/latest_sks_user_data_repo.dart";
 import "package:topwr/l10n/app_localizations.dart";
-import "package:topwr/l10n/localizations_delegates.dart";
 import "package:topwr/theme/app_theme.dart";
 import "package:widgetbook/widgetbook.dart";
 

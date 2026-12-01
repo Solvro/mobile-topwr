@@ -4,6 +4,7 @@ import "package:hooks_riverpod/hooks_riverpod.dart";
 import "package:material_ui/material_ui.dart";
 import "package:package_info_plus/package_info_plus.dart";
 import "package:shared_preferences/shared_preferences.dart";
+import "package:topwr/config/localizations_delegates.dart";
 import "package:topwr/features/booths/data/models/booth.dart";
 import "package:topwr/features/booths/data/repository/booths_repository.dart";
 import "package:topwr/features/booths/presentation/booths_view.dart";
@@ -11,7 +12,6 @@ import "package:topwr/features/navigation_tab_view/navigation_tab_view.dart";
 import "package:topwr/features/remote_config/data/models/remote_config.dart";
 import "package:topwr/features/remote_config/data/repository/remote_config_repository.dart";
 import "package:topwr/l10n/app_localizations.dart";
-import "package:topwr/l10n/localizations_delegates.dart";
 import "package:topwr/theme/app_theme.dart";
 
 void main() {

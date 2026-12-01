@@ -14,6 +14,7 @@ import "package:wiredash/wiredash.dart";
 
 import "api_base_rest/client/offline_error.dart";
 import "config/env.dart";
+import "config/localizations_delegates.dart";
 import "config/ui_config.dart";
 import "config/wiredash.dart";
 import "features/analytics/data/app_analytics.dart";
@@ -31,7 +32,6 @@ import "features/splash_screen/splash_screen_controller.dart";
 import "features/update_dialog/presentation/update_dialog_wrapper.dart";
 import "gen/assets.gen.dart";
 import "l10n/app_localizations.dart";
-import "l10n/localizations_delegates.dart";
 import "services/cache_reference_number/cms/presentation/flush_cache_remotely_widget.dart";
 import "services/cache_reference_number/translations/presentation/flush_translations_cache_remotely_widget.dart";
 import "services/translations_service/data/preferred_lang_repository.dart";

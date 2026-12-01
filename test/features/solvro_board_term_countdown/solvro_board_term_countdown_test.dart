@@ -4,13 +4,13 @@ import "package:flutter_riverpod/misc.dart" show Override;
 import "package:flutter_test/flutter_test.dart";
 import "package:material_ui/material_ui.dart";
 import "package:topwr/config/env.dart";
+import "package:topwr/config/localizations_delegates.dart";
 import "package:topwr/features/feature_codes/data/feature_codes_repository.dart";
 import "package:topwr/features/remote_config/data/models/remote_config.dart";
 import "package:topwr/features/remote_config/data/repository/remote_config_repository.dart";
 import "package:topwr/features/solvro_board_term_countdown/data/solvro_board_term_end_provider.dart";
 import "package:topwr/features/solvro_board_term_countdown/presentation/solvro_board_term_countdown.dart";
 import "package:topwr/l10n/app_localizations.dart";
-import "package:topwr/l10n/localizations_delegates.dart";
 
 void main() {
   final future = DateTime.now().toUtc().add(const Duration(days: 3, hours: 4, minutes: 5, seconds: 30));

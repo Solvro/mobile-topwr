@@ -4,6 +4,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:material_ui/material_ui.dart";
 import "package:topwr/api_base_rest/shared_models/image_data.dart";
 import "package:topwr/config/env.dart";
+import "package:topwr/config/localizations_delegates.dart";
 import "package:topwr/features/activity_days/business/activity_days_stands_use_case.dart";
 import "package:topwr/features/activity_days/business/activity_days_timetable_use_case.dart";
 import "package:topwr/features/activity_days/data/models/activity_days_response.dart";
@@ -17,7 +18,6 @@ import "package:topwr/features/activity_days/presentation/activity_days_stand_de
 import "package:topwr/features/activity_days/presentation/widgets/map_tile.dart";
 import "package:topwr/features/feature_codes/data/feature_codes_repository.dart";
 import "package:topwr/l10n/app_localizations.dart";
-import "package:topwr/l10n/localizations_delegates.dart";
 import "package:topwr/widgets/my_html_widget.dart";
 import "package:topwr/widgets/wide_tile_card.dart";
 
