@@ -17,8 +17,13 @@ import "package:topwr/features/app_changelog/data/repository/local_changelog_rep
 import "package:topwr/features/app_changelog/data/repository/my_changelog_repository.dart";
 import "package:topwr/features/branches/data/model/branch.dart";
 import "package:topwr/features/branches/data/repository/branch_repository.dart";
+import "package:topwr/features/calendar/data/model/calendar_data.dart";
+import "package:topwr/features/calendar/data/repository/calendar_repository.dart";
+import "package:topwr/features/calendar/presentation/calendar_view.dart";
 import "package:topwr/features/departments/departments_view/widgets/department_card.dart";
 import "package:topwr/features/guide_view/widgets/guide_tile.dart";
+import "package:topwr/features/remote_config/data/models/remote_config.dart";
+import "package:topwr/features/remote_config/data/repository/remote_config_repository.dart";
 import "package:topwr/features/science_club/science_clubs_view/widgets/science_club_card.dart";
 import "package:topwr/main.dart" as app;
 import "package:topwr/services/translations_service/data/preferred_lang_repository.dart";
@@ -358,21 +363,48 @@ void main() {
     });
 
     testWidgets("CalendarView smoke test", (tester) async {
-      await startApp(tester, overrides: createPopupProviderOverrides());
-      await tester.pumpAndSettle(const Duration(seconds: 5));
+      final today = DateTime.now();
+      final events = List.generate(10, (index) {
+        final start = DateTime(today.year, today.month, today.day + index + 1, 12);
+        return CalendarData(
+          id: index + 1,
+          name: "Wydarzenie testowe ${index + 1}",
+          startTime: start.toIso8601String(),
+          endTime: start.add(const Duration(hours: 1)).toIso8601String(),
+          location: null,
+          description: null,
+          accentColor: null,
+        );
+      }).lock;
+      await startApp(
+        tester,
+        overrides: [
+          ...createPopupProviderOverrides(),
+          remoteConfigRepositoryProvider.overrideWith(
+            (ref) => const RemoteConfig(cmsReferenceNumber: 0, daySwapLookahead: 7, translatorReferenceNumber: 0),
+          ),
+          calendarRepositoryProvider.overrideWith((ref, query) => events),
+        ],
+      );
 
-      await tapNavButton(tester, NavBarEnum.home);
-      await tester.pumpAndSettle(const Duration(seconds: 5));
+      final calendarButton = find.byKey(HomeViewConfig.calendarKey).hitTestable();
+      await pumpUntil(tester, () => tester.any(calendarButton));
+      expect(calendarButton, findsOneWidget);
+      await tester.tap(calendarButton);
 
-      final navButton = find.byKey(HomeViewConfig.calendarKey);
-      await tester.tap(navButton);
+      final calendar = find.byType(CalendarView);
+      final error = find.descendant(of: calendar, matching: find.byType(MyErrorWidget));
+      final firstEvent = find.text(events.first.name).hitTestable();
+      await pumpUntil(tester, () => tester.any(firstEvent) || tester.any(error));
+      expect(error, findsNothing);
+      expect(firstEvent, findsOneWidget);
 
-      await tester.pumpAndSettle();
-
-      final errorFinder = find.byType(MyErrorWidget);
-      final scrollableFinder = find.byKey(MyAppConfig.verticalScrollableKey);
-      await scrollAndFailIfFound(tester: tester, scrollableFinder: scrollableFinder, targetFinder: errorFinder);
-      await tester.pumpAndSettle();
+      final list = find.descendant(of: calendar, matching: find.byKey(MyAppConfig.verticalScrollableKey));
+      final scrollable = find.descendant(of: list, matching: find.byType(Scrollable));
+      final lastEvent = find.text(events.last.name).hitTestable();
+      await tester.scrollUntilVisible(lastEvent, 300, scrollable: scrollable);
+      await tester.pump();
+      expect(lastEvent, findsOneWidget);
     });
 
     testWidgets("NewsListView smoke test", (tester) async {
