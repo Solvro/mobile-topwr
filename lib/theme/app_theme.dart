@@ -54,7 +54,6 @@ class AppTheme implements AppThemeData {
       secondaryContainer: ColorsConsts.gold,
       tertiaryContainer: ColorsConsts.spotifyGreen,
       onTertiaryContainer: ColorsConsts.appleMusicRed,
-      scrim: ColorsConsts.deezerPurple,
     ),
     textTheme: const _AppTextTheme(),
   );
@@ -78,7 +77,6 @@ class AppTheme implements AppThemeData {
       secondaryContainer: ColorsConsts.gold,
       tertiaryContainer: ColorsConsts.spotifyGreen,
       onTertiaryContainer: ColorsConsts.appleMusicRed,
-      scrim: ColorsConsts.deezerPurple,
     ),
   );
 }
