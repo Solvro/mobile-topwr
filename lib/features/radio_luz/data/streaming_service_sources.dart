@@ -30,7 +30,7 @@ enum StreamingService {
       StreamingService.spotify => colorTheme.tertiaryContainer,
       StreamingService.appleMusic => colorTheme.onTertiaryContainer,
       StreamingService.youtubeMusic => ColorsConsts.youtubeRed,
-      StreamingService.deezer => colorTheme.scrim,
+      StreamingService.deezer => ColorsConsts.deezerPurple,
       StreamingService.tidal => colorTheme.onTertiary,
     };
   }
